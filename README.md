@@ -1,141 +1,71 @@
-# 📚 Book Review Hub - Frontend
+# Marginalia Frontend
 
-![React](https://img.shields.io/badge/React-19%2E0%2E0-blue)
-![TypeScript](https://img.shields.io/badge/TypeScript-5%2E7%2E2-blue)
-![Vite](https://img.shields.io/badge/Vite-6%2E3%2E1-ff69b4)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4%2E1%2E5-06b6d4)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+Marginalia is a book discovery and review project. This repository contains the React web app. The API and database setup live in [marginalia-backend](https://github.com/tlavu2004/marginalia-backend).
 
-This is the frontend for **Book Review Hub**, a modern and responsive web application where users can review, rate, and explore books.
+## Project status
 
-It is built with scalability and maintainability in mind using React + TypeScript + Vite + TailwindCSS.
+The app has a welcome page, registration and login forms, and a dashboard route. The current milestone is to verify registration and login against the backend. Book browsing and reviews are planned.
 
----
+The frontend uses React 19, TypeScript, Vite 6, Tailwind CSS 4, and React Router. Auth pages live in `src/features/auth`, route definitions in `src/router`, and shared code in `src/shared`.
 
-## 🗂️ Table of Contents
+## Local setup
 
-- [📚 Book Review Hub - Frontend](#-book-review-hub---frontend)
-  - [🗂️ Table of Contents](#️-table-of-contents)
-  - [🚀 Features](#-features)
-  - [🧱 Tech Stack](#-tech-stack)
-  - [📂 Project Structure](#-project-structure)
-  - [⚙️ Setup \& Installation](#️-setup--installation)
-    - [1. Clone the repository](#1-clone-the-repository)
-    - [2. Install dependencies](#2-install-dependencies)
-  - [▶️ Run the Application](#️-run-the-application)
-  - [📋 Planned Features (under evaluation)](#-planned-features-under-evaluation)
-  - [🧩 Features Implemented at MVP Stage](#-features-implemented-at-mvp-stage)
-  - [📄 License](#-license)
+Use Node.js 22 LTS and npm. Install dependencies from the lockfile and copy the example environment file.
 
----
-
-## 🚀 Features
-
-* ✅ Authentication (login, register)
-* ✅ Browse and search books
-* ✅ Submit and view reviews
-* ✅ Responsive and mobile-friendly layout
-* ✅ API integration with secure token handling
-
----
-
-## 🧱 Tech Stack
-
-| Purpose          | Technology                |
-| ---------------- | ------------------------- |
-| UI Framework     | React 19.0.0              |
-| Language         | TypeScript 5.7.2          |
-| Bundler/Tooling  | Vite 6.3.1                |
-| Styling          | Tailwind CSS 4.1.5        |
-| State Management | React Context (MVP stage) |
-| Routing          | React Router DOM          |
-| API Handling     | Axios                     |
-| Linting          | ESLint, Prettier          |
-| Deployment       | (Coming soon)             |
-
----
-
-## 📂 Project Structure
-
-```bash
-bookreviewhub-frontend/
-├── public/                   # Static assets
-├── src/
-│   ├── assets/               # Static files (images, icons, etc.)
-│   ├── components/           # Reusable components
-│   ├── features/             # Feature-based folders (auth, books, etc.)
-│   ├── hooks/                # Custom React hooks
-│   ├── layouts/              # Layout components
-│   ├── pages/                # Top-level route components
-│   ├── routes/               # Routing configuration
-│   ├── services/             # API clients
-│   ├── types/                # TypeScript type definitions
-│   ├── utils/                # Utility functions
-│   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-├── .eslintrc.cjs             # ESLint config
-├── tailwind.config.ts        # Tailwind config
-├── tsconfig.json             # TypeScript config
-└── vite.config.ts            # Vite config
+```powershell
+git clone https://github.com/tlavu2004/marginalia-frontend.git
+Set-Location marginalia-frontend
+npm ci
+Copy-Item .env.example .env
 ```
 
----
+Set these values in `.env` to match the API. The example file uses port `4040`. Use `8080` when running the backend on its default port.
 
-## ⚙️ Setup & Installation
+| Variable | Example |
+| --- | --- |
+| `VITE_API_HOST` | `http://localhost` |
+| `VITE_API_PORT` | `8080` |
+| `VITE_API_BASE_PATH` | `/api` |
 
-### 1. Clone the repository
+Vite exposes `VITE_*` values to the browser. Keep secrets and tokens out of those variables.
 
-```bash
-git clone https://github.com/tlavu2004/bookreviewhub-frontend.git
-cd bookreviewhub-frontend
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-# or
-yarn install
-```
-
----
-
-## ▶️ Run the Application
-
-```bash
+```powershell
 npm run dev
-# or
-yarn dev
 ```
 
-The application will be available at: [http://localhost:5173](http://localhost:5173)
+Open the URL printed by Vite, usually `http://localhost:5173`. For auth testing, start the backend and add the frontend URL to its `ALLOWED_ORIGINS`. Restart Vite after changing `.env`.
 
----
+## Check registration and login
 
-## 📋 Planned Features (under evaluation)
+1. Open `/register` and submit a new account.
+2. Open `/login` and sign in with that account. The client expects `data.accessToken` from `POST /api/auth/login`.
+3. If requests fail to reach the API, check the backend URL and CORS settings. If the backend is unavailable, see its README for the current recovery status.
 
-| No. | Feature Description           | Priority | Complexity |
-| --- | ----------------------------- | -------- | ---------- |
-| 1   | Auth token handling (JWT)     | High     | Medium     |
-| 2   | Protected routes (auth guard) | High     | Medium     |
-| 3   | Review voting                 | Medium   | Medium     |
-| 4   | Book filters (genre, etc.)    | Medium   | Medium     |
-| 5   | Pagination                    | Medium   | Easy       |
-| 6   | Admin/moderator UI            | Low      | Hard       |
+## Development commands
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run preview` | Preview an existing production build locally |
 
-## 🧩 Features Implemented at MVP Stage
+## Roadmap
 
-* Login / Register flow
-* JWT token persistence
-* Home, login, register, and dashboard pages
-* Book browsing (static for now)
-* Review submission (initial version)
+| Stage | Planned work |
+| --- | --- |
+| Authentication | Verify registration and login against the API, complete JWT session handling and logout, and guard protected routes. |
+| Book catalog | Browse books, open a detail page, search by title, filter by genre or author, and paginate results. |
+| Reviews and ratings | Read reviews, submit a review with a star rating, and edit or delete your own review. |
+| Reading shelf | Bookmark books and update reading status. |
 
----
+### Ideas under evaluation
 
-## 📄 License
+- Review voting and reporting.
+- Admin and moderator screens once the corresponding API and permissions are available.
 
-This project is licensed under the [MIT License](./LICENSE).
+See the [backend roadmap](https://github.com/tlavu2004/marginalia-backend#roadmap) for API milestones.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) for branch names, scoped commits, and PR titles.
